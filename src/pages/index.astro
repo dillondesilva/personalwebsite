@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import Experience from '../components/Experience.astro';
+import { work, projects } from '../data/experience';
+import { getPosts } from '../lib/posts';
+import { TAGLINE, SOCIALS } from '../consts';
+
+const posts = (await getPosts()).slice(0, 5);
+---
+
+<Base>
+  <section class="intro">
+    <p class="eyebrow">Sydney, Australia</p>
+    <h1>{TAGLINE}</h1>
+    <div class="prose">
+      <p class="lead">
+        Passionately curious engineer. I like machine learning, neural engineering, coffee and thinking about how we
+        can use technology to improve our world.
+      </p>
+      <p>
+        In my spare time, you'll find me enjoying a cup of coffee with family/friends, avidly following motorsports or
+        going on a long run.
+      </p>
+    </div>
+    <p class="socials">
+      {SOCIALS.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label} ↗</a>)}
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Writing</h2>
+      <a href="/blog/" class="more">All posts →</a>
+    </div>
+    <PostList posts={posts} />
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Work</h2></div>
+    <Experience items={work} />
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Projects &amp; other experience</h2></div>
+    <Experience items={projects} />
+  </section>
+</Base>

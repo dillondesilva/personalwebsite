@@ -1,0 +1,12 @@
+---
+import { SITE_TITLE, SOCIALS } from '../consts';
+---
+
+<footer class="site-footer">
+  <span>© {new Date().getFullYear()} {SITE_TITLE}</span>
+  <span class="links">
+    {SOCIALS.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
+    <a href="/rss.xml">RSS</a>
+    <a href="https://github.com/dillondesilva/personalwebsite" target="_blank" rel="noopener">Source</a>
+  </span>
+</footer>

@@ -1,0 +1,587 @@
+/* ---------------------------------------------------------------------------
+   Theme tokens. Everything below the token blocks only references variables,
+   so switching THEME in src/consts.ts restyles the whole site.
+--------------------------------------------------------------------------- */
+
+:root,
+:root[data-theme='minimal'] {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --heading: #111111;
+  --text: #333333;
+  --muted: #6b6b6b;
+  --rule: #ebebeb;
+  --fill: #f5f5f5;
+  --link-underline: #c4c4c4;
+
+  --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: var(--font-body);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --body-size: 16px;
+  --h1-size: 1.5rem;
+  --h1-weight: 600;
+  --h1-tracking: -0.015em;
+  --h2-font: var(--font-body);
+  --h2-size: 0.95rem;
+  --h2-weight: 600;
+  --h2-tracking: 0;
+  --post-h1-size: 2rem;
+  --eyebrow-transform: none;
+  --eyebrow-tracking: 0;
+  --eyebrow-size: 0.875rem;
+  --nav-transform: none;
+  --nav-tracking: 0;
+  --wordmark-font: var(--font-body);
+  --wordmark-size: 1rem;
+  --wordmark-weight: 600;
+  --container: 640px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='minimal'] {
+    --bg: #0b0b0b;
+    --heading: #f2f2f2;
+    --text: #cfcfcf;
+    --muted: #8f8f8f;
+    --rule: #242424;
+    --fill: #161616;
+    --link-underline: #4a4a4a;
+  }
+  :root[data-theme='minimal'] .astro-code,
+  :root[data-theme='minimal'] .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+
+/* Editorial: warm paper and ink, serif statements, tracked sans labels. Light only. */
+:root[data-theme='editorial'] {
+  color-scheme: light;
+  --bg: #f7f5f1;
+  --heading: #16150f;
+  --text: #55534b;
+  --muted: #8a877d;
+  --rule: #ddd9ce;
+  --fill: #efece5;
+  --link-underline: #b8b4a8;
+
+  --font-body: 'Inter', Arial, Helvetica, sans-serif;
+  --font-heading: 'Newsreader', Georgia, serif;
+
+  --body-size: 17px;
+  --h1-size: clamp(2.1rem, 6vw, 2.75rem);
+  --h1-weight: 500;
+  --h1-tracking: -0.015em;
+  --h2-font: var(--font-heading);
+  --h2-size: 1.6rem;
+  --h2-weight: 500;
+  --h2-tracking: -0.01em;
+  --post-h1-size: clamp(2.1rem, 6vw, 2.75rem);
+  --eyebrow-transform: uppercase;
+  --eyebrow-tracking: 0.18em;
+  --eyebrow-size: 0.75rem;
+  --nav-transform: uppercase;
+  --nav-tracking: 0.06em;
+  --wordmark-font: var(--font-heading);
+  --wordmark-size: 1.35rem;
+  --wordmark-weight: 500;
+  --container: 680px;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--body-size) / 1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: var(--heading);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.15s;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--heading);
+  margin: 0;
+}
+
+h1 {
+  font: var(--h1-weight) var(--h1-size) / 1.15 var(--font-heading);
+  letter-spacing: var(--h1-tracking);
+  text-wrap: balance;
+}
+
+h2 {
+  font: var(--h2-weight) var(--h2-size) / 1.25 var(--h2-font);
+  letter-spacing: var(--h2-tracking);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: var(--eyebrow-size);
+  color: var(--muted);
+  text-transform: var(--eyebrow-transform);
+  letter-spacing: var(--eyebrow-tracking);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.lead {
+  color: var(--heading);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 6px;
+  font: 500 0.7rem/1.5 var(--font-body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--fill);
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+/* ---------------------------------------------------------------------------
+   Header / footer
+--------------------------------------------------------------------------- */
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 40px 0 0;
+}
+
+.wordmark {
+  font: var(--wordmark-weight) var(--wordmark-size) / 1 var(--wordmark-font);
+  color: var(--heading);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 20px;
+}
+
+.site-header nav a {
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-decoration: none;
+  text-transform: var(--nav-transform);
+  letter-spacing: var(--nav-tracking);
+}
+.site-header nav a:hover,
+.site-header nav a[aria-current='page'] {
+  color: var(--heading);
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 80px;
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.site-footer .links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.site-footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.site-footer a:hover {
+  color: var(--heading);
+}
+
+/* ---------------------------------------------------------------------------
+   Home sections
+--------------------------------------------------------------------------- */
+
+main > section {
+  margin-top: 56px;
+}
+
+.intro {
+  margin-top: 72px !important;
+}
+.intro h1 {
+  margin-bottom: 20px;
+}
+[data-theme='editorial'] .intro h1 {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 24px;
+}
+
+.socials {
+  display: flex;
+  gap: 20px;
+  font-size: 0.9rem;
+  margin: 20px 0 0;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+[data-theme='minimal'] .section-head h2 {
+  color: var(--muted);
+}
+.section-head .more {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.section-head .more:hover {
+  color: var(--heading);
+}
+
+/* ---------------------------------------------------------------------------
+   Post list
+--------------------------------------------------------------------------- */
+
+.post-group + .post-group {
+  margin-top: 32px;
+}
+
+.year {
+  font: 500 0.8rem/1 var(--font-body);
+  color: var(--muted);
+  letter-spacing: var(--eyebrow-tracking);
+  padding: 32px 0 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-list li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.post-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 14px 0;
+  text-decoration: none;
+}
+
+.post-title {
+  color: var(--heading);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.post-list a:hover .post-title {
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 3px;
+}
+
+.post-meta {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .post-list a {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Experience (native <details>, no JS)
+--------------------------------------------------------------------------- */
+
+.experience {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.experience > li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.experience summary {
+  display: grid;
+  grid-template-columns: 16px minmax(120px, 34%) 1fr 12px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.experience summary::-webkit-details-marker {
+  display: none;
+}
+
+.experience .logo {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+[data-theme='editorial'] .experience .logo {
+  filter: grayscale(1);
+  opacity: 0.85;
+}
+
+.experience .name {
+  color: var(--heading);
+  font-weight: 500;
+}
+.experience .role {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.experience .chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg);
+  margin-top: -4px;
+  transition: transform 0.2s;
+}
+.experience details[open] .chevron {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
+
+.experience .body {
+  padding: 0 0 16px 28px;
+  font-size: 0.95rem;
+}
+.experience .body > :first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 520px) {
+  .experience summary {
+    grid-template-columns: 16px 1fr 12px;
+  }
+  .experience .role {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: -8px;
+  }
+  .experience .chevron {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .experience .body {
+    padding-left: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Article
+--------------------------------------------------------------------------- */
+
+.post-header {
+  margin: 72px 0 40px;
+}
+.post-header h1 {
+  font-size: var(--post-h1-size);
+}
+.post-header .lead {
+  margin: 16px 0 0;
+  font-size: 1.1rem;
+}
+[data-theme='editorial'] .post-header {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.updated {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-top: 40px;
+}
+
+.post-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+
+/* Prose */
+.prose {
+  overflow-wrap: break-word;
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre,
+.prose table {
+  margin: 0 0 1.25em;
+}
+.prose h2 {
+  margin: 2em 0 0.6em;
+  font-size: calc(var(--h2-size) * 1.15);
+}
+[data-theme='minimal'] .prose h2 {
+  font-size: 1.3rem;
+}
+.prose h3 {
+  margin: 1.75em 0 0.5em;
+  font: 600 1.05rem/1.3 var(--font-body);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+}
+.prose li {
+  margin: 0.3em 0;
+}
+.prose li::marker {
+  color: var(--muted);
+}
+.prose strong {
+  color: var(--heading);
+  font-weight: 600;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.5em 0;
+}
+.prose blockquote {
+  padding-left: 1em;
+  border-left: 2px solid var(--rule);
+  color: var(--muted);
+}
+.prose :not(pre) > code {
+  font: 0.875em var(--font-mono);
+  padding: 0.15em 0.35em;
+  background: var(--fill);
+  border-radius: 4px;
+  color: var(--heading);
+}
+.prose pre {
+  padding: 16px 18px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font: 0.85rem/1.6 var(--font-mono);
+  border: 1px solid var(--rule);
+}
+[data-theme='editorial'] .prose pre.astro-code {
+  background: var(--fill) !important;
+  border-color: transparent;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  display: block;
+  overflow-x: auto;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.prose th {
+  color: var(--heading);
+  font-weight: 500;
+}
+.prose .footnotes {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 3em;
+  border-top: 1px solid var(--rule);
+}
+.prose .footnotes h2 {
+  font: 500 0.8rem var(--font-body);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 420px) {
+  .site-header nav {
+    gap: 14px;
+  }
+  .site-header nav a {
+    font-size: 0.8rem;
+  }
+}

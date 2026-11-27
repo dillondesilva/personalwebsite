@@ -1,0 +1,19 @@
+---
+import { SITE_TITLE } from '../consts';
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'About' },
+  { href: '/blog/', label: 'Writing' },
+  { href: '/rss.xml', label: 'RSS' },
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="site-header">
+  <a href="/" class="wordmark">{SITE_TITLE}</a>
+  <nav>
+    {links.map((l) => (
+      <a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+    ))}
+  </nav>
+</header>

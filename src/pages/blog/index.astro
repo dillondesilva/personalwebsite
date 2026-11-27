@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base title="Writing" description="Articles by Dillon de Silva on machine learning, robotics and software.">
+  <section class="intro">
+    <p class="eyebrow">Writing</p>
+    <h1>Notes on machine learning, robotics and building things.</h1>
+    <p class="muted">New posts are published here first. Follow along with <a href="/rss.xml">RSS</a>.</p>
+  </section>
+  <PostList posts={posts} groupByYear />
+</Base>

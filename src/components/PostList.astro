@@ -1,0 +1,41 @@
+---
+import { postHref, formatDate, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  groupByYear?: boolean;
+}
+const { posts, groupByYear = false } = Astro.props;
+
+const groups = groupByYear
+  ? Object.entries(
+      posts.reduce<Record<string, Post[]>>((acc, p) => {
+        const y = String(p.data.date.getUTCFullYear());
+        (acc[y] ??= []).push(p);
+        return acc;
+      }, {}),
+    ).sort(([a], [b]) => Number(b) - Number(a))
+  : [['', posts] as const];
+---
+
+{groups.map(([year, items]) => (
+  <section class="post-group">
+    {year && <h3 class="year">{year}</h3>}
+    <ul class="post-list">
+      {items.map((p) => (
+        <li>
+          <a href={postHref(p)} {...(p.data.external && { target: '_blank', rel: 'noopener' })}>
+            <span class="post-title">
+              {p.data.title}
+              {p.data.draft && <span class="badge">Draft</span>}
+            </span>
+            <span class="post-meta">
+              {p.data.external && <span class="source">{p.data.source ?? 'External'} ↗</span>}
+              <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}
