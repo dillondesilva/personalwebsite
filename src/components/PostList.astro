@@ -25,9 +25,12 @@ const groups = groupByYear
       {items.map((p) => (
         <li>
           <a href={postHref(p)} {...(p.data.external && { target: '_blank', rel: 'noopener' })}>
-            <span class="post-title">
-              {p.data.title}
-              {p.data.draft && <span class="badge">Draft</span>}
+            <span class="post-main">
+              <span class="post-title">
+                {p.data.title}
+                {p.data.draft && <span class="badge">Draft</span>}
+              </span>
+              {p.data.description && <span class="post-desc">{p.data.description}</span>}
             </span>
             <span class="post-meta">
               {p.data.external && <span class="source">{p.data.source ?? 'External'} ↗</span>}

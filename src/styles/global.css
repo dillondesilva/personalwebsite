@@ -3,8 +3,7 @@
    so switching THEME in src/consts.ts restyles the whole site.
 --------------------------------------------------------------------------- */
 
-:root,
-:root[data-theme='minimal'] {
+:root {
   color-scheme: light dark;
   --bg: #ffffff;
   --heading: #111111;
@@ -53,40 +52,6 @@
     color: var(--shiki-dark) !important;
     background-color: var(--shiki-dark-bg) !important;
   }
-}
-
-/* Editorial: warm paper and ink, serif statements, tracked sans labels. Light only. */
-:root[data-theme='editorial'] {
-  color-scheme: light;
-  --bg: #f7f5f1;
-  --heading: #16150f;
-  --text: #55534b;
-  --muted: #8a877d;
-  --rule: #ddd9ce;
-  --fill: #efece5;
-  --link-underline: #b8b4a8;
-
-  --font-body: 'Inter', Arial, Helvetica, sans-serif;
-  --font-heading: 'Newsreader', Georgia, serif;
-
-  --body-size: 17px;
-  --h1-size: clamp(2.1rem, 6vw, 2.75rem);
-  --h1-weight: 500;
-  --h1-tracking: -0.015em;
-  --h2-font: var(--font-heading);
-  --h2-size: 1.6rem;
-  --h2-weight: 500;
-  --h2-tracking: -0.01em;
-  --post-h1-size: clamp(2.1rem, 6vw, 2.75rem);
-  --eyebrow-transform: uppercase;
-  --eyebrow-tracking: 0.18em;
-  --eyebrow-size: 0.75rem;
-  --nav-transform: uppercase;
-  --nav-tracking: 0.06em;
-  --wordmark-font: var(--font-heading);
-  --wordmark-size: 1.35rem;
-  --wordmark-weight: 500;
-  --container: 680px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -207,9 +172,23 @@ h2 {
   letter-spacing: -0.01em;
 }
 
-.site-header nav {
+.site-header nav,
+.nav-list {
   display: flex;
   gap: 20px;
+}
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Markup used only by the editorial theme */
+.site-meta,
+.shape,
+.post-desc,
+.nav-social {
+  display: none;
 }
 
 .site-header nav a {
@@ -261,11 +240,6 @@ main > section {
 }
 .intro h1 {
   margin-bottom: 20px;
-}
-[data-theme='editorial'] .intro h1 {
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 24px;
 }
 
 .socials {
@@ -389,10 +363,6 @@ main > section {
   height: 16px;
   border-radius: 4px;
 }
-[data-theme='editorial'] .experience .logo {
-  filter: grayscale(1);
-  opacity: 0.85;
-}
 
 .experience .name {
   color: var(--heading);
@@ -456,10 +426,6 @@ main > section {
 .post-header .lead {
   margin: 16px 0 0;
   font-size: 1.1rem;
-}
-[data-theme='editorial'] .post-header {
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--rule);
 }
 
 .updated {
@@ -543,10 +509,6 @@ main > section {
   font: 0.85rem/1.6 var(--font-mono);
   border: 1px solid var(--rule);
 }
-[data-theme='editorial'] .prose pre.astro-code {
-  background: var(--fill) !important;
-  border-color: transparent;
-}
 .prose table {
   width: 100%;
   border-collapse: collapse;
@@ -578,7 +540,8 @@ main > section {
 }
 
 @media (max-width: 420px) {
-  .site-header nav {
+  .site-header nav,
+  .nav-list {
     gap: 14px;
   }
   .site-header nav a {

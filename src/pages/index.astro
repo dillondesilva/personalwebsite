@@ -4,14 +4,14 @@ import PostList from '../components/PostList.astro';
 import Experience from '../components/Experience.astro';
 import { work, projects } from '../data/experience';
 import { getPosts } from '../lib/posts';
-import { TAGLINE, SOCIALS } from '../consts';
+import { TAGLINE, SOCIALS, THEME } from '../consts';
 
 const posts = (await getPosts()).slice(0, 5);
 ---
 
 <Base>
   <section class="intro">
-    <p class="eyebrow">Sydney, Australia</p>
+    <p class="eyebrow">{THEME === 'editorial' ? 'Machine learning engineer' : 'Sydney, Australia'}</p>
     <h1>{TAGLINE}</h1>
     <div class="prose">
       <p class="lead">
@@ -30,19 +30,19 @@ const posts = (await getPosts()).slice(0, 5);
 
   <section>
     <div class="section-head">
-      <h2>Writing</h2>
+      <h2><span class="shape shape--circle" aria-hidden="true"></span>Writing</h2>
       <a href="/blog/" class="more">All posts →</a>
     </div>
     <PostList posts={posts} />
   </section>
 
   <section>
-    <div class="section-head"><h2>Work</h2></div>
+    <div class="section-head"><h2><span class="shape shape--square" aria-hidden="true"></span>Work</h2></div>
     <Experience items={work} />
   </section>
 
   <section>
-    <div class="section-head"><h2>Projects &amp; other experience</h2></div>
+    <div class="section-head"><h2><span class="shape shape--triangle" aria-hidden="true"></span>Projects &amp; other experience</h2></div>
     <Experience items={projects} />
   </section>
 </Base>

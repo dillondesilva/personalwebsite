@@ -52,7 +52,7 @@ source: Medium
 Set `THEME` in `src/consts.ts`:
 
 - `minimal`: system font, neutral palette, automatic dark mode.
-- `editorial`: warm paper and ink palette with Newsreader and Inter (light only).
+- `editorial`: modelled on algonauts.co. Canvas palette, Jost + Space Mono, sticky left rail (light only).
 
 ## Distribution and analytics
 
