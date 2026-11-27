@@ -11,7 +11,7 @@ export type Entry = {
 export const work: Entry[] = [
   {
     name: 'Harrison AI',
-    role: 'Machine Learning Engineer',
+    role: 'Graduate Machine Learning Engineer',
     domain: 'harrison.ai',
     href: 'https://harrison.ai',
     body: `<p>Since June 2025, I've been working on the AI team at Harrison AI building models for clinicians. My work has included:</p>
