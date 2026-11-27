@@ -12,17 +12,6 @@ const { items } = Astro.props;
     <li>
       <details>
         <summary>
-          {e.domain && (
-            <img
-              class="logo"
-              src={`https://www.google.com/s2/favicons?domain=${e.domain}&sz=64`}
-              alt=""
-              width="16"
-              height="16"
-              loading="lazy"
-              onerror="this.style.visibility='hidden'"
-            />
-          )}
           <span class="name">{e.name}</span>
           <span class="role">{e.role}</span>
           <span class="chevron" aria-hidden="true" />

@@ -407,7 +407,7 @@
 }
 
 [data-theme='editorial'] .experience summary {
-  grid-template-columns: 16px minmax(120px, 38%) 1fr 12px;
+  grid-template-columns: minmax(120px, 38%) 1fr 12px;
   padding: 1.1rem 0;
 }
 [data-theme='editorial'] .experience > li:first-child summary {
@@ -601,6 +601,6 @@
     grid-row: 2;
   }
   [data-theme='editorial'] .experience summary {
-    grid-template-columns: 16px 1fr 12px;
+    grid-template-columns: 1fr 12px;
   }
 }
