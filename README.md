@@ -41,7 +41,7 @@ source: Medium
 
 | What | Where |
 | --- | --- |
-| Site URL, title, tagline, socials, theme | `src/consts.ts` |
+| Title, tagline, socials, theme (site URL comes from Vercel or `SITE_URL`) | `src/consts.ts` |
 | Bio and section order | `src/pages/index.astro` |
 | Work and project entries | `src/data/experience.ts` |
 | Posts | `src/content/blog/` |

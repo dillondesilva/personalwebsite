@@ -1,7 +1,13 @@
 // Single place to configure the site.
 
-/** Canonical URL of the deployed site. Used for RSS, sitemap, canonical and OG tags. */
-export const SITE_URL = 'https://dillondesilva.com';
+/**
+ * Canonical URL of the deployed site. Used for RSS, sitemap, canonical and OG tags.
+ * On Vercel this is the project's production domain (custom domain if one is set).
+ * Set SITE_URL in the environment to override it.
+ */
+const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL =
+  process.env.SITE_URL ?? (vercelDomain ? `https://${vercelDomain}` : 'http://localhost:4321');
 
 export const SITE_TITLE = 'Dillon de Silva';
 export const SITE_DESCRIPTION =
