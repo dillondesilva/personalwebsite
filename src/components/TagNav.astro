@@ -1,0 +1,21 @@
+---
+import { getTags, tagHref } from '../lib/posts';
+
+interface Props {
+  /** The tag currently being viewed, if any. */
+  current?: string;
+}
+const { current } = Astro.props;
+const tags = await getTags();
+---
+
+{tags.length > 0 && (
+  <nav class="tag-nav" aria-label="Filter by tag">
+    <a href="/blog/" aria-current={!current ? 'page' : undefined}>All</a>
+    {tags.map(({ tag, count }) => (
+      <a href={tagHref(tag)} aria-current={current === tag ? 'page' : undefined}>
+        {tag}<span class="count">{count}</span>
+      </a>
+    ))}
+  </nav>
+)}

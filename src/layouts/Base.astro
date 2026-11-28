@@ -2,6 +2,7 @@
 import Analytics from '@vercel/analytics/astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ViewCounts from '../components/ViewCounts.astro';
 import { SITE_TITLE, SITE_DESCRIPTION, THEME } from '../consts';
 import '../styles/global.css';
 import '../styles/theme-editorial.css';
@@ -59,5 +60,6 @@ const image = new URL('/DDS.jpg', Astro.site);
       <Footer />
     </div>
     <Analytics />
+    <ViewCounts />
   </body>
 </html>

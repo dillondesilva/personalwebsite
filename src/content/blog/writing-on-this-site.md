@@ -3,6 +3,7 @@ title: Writing on this site
 description: How posts are written and published here. This is a draft, so it only appears when running locally.
 date: 2026-11-27
 draft: true
+tags: [technical]
 ---
 
 This post is a **draft**. It shows up with `npm run dev` and is left out of production builds, the RSS feed and the sitemap. Delete it or flip `draft: false` when you have something real to say.

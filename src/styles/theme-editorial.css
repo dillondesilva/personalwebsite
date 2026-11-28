@@ -604,3 +604,21 @@
     grid-template-columns: 1fr 12px;
   }
 }
+
+/* View counts and tags */
+[data-theme='editorial'] .tag,
+[data-theme='editorial'] .tag-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 2px 8px;
+}
+[data-theme='editorial'] .tag:hover,
+[data-theme='editorial'] .tag-nav a:hover,
+[data-theme='editorial'] .tag-nav a[aria-current='page'] {
+  color: var(--cobalt);
+  border-color: var(--cobalt);
+}

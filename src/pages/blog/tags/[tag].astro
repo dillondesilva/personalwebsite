@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import TagNav from '../../../components/TagNav.astro';
+import { getPosts, getTags } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const [tags, posts] = await Promise.all([getTags(), getPosts()]);
+  return tags.map(({ tag }) => ({
+    params: { tag },
+    props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+const label = tag.charAt(0).toUpperCase() + tag.slice(1);
+---
+
+<Base title={`${label} writing`} description={`Posts by Dillon de Silva tagged ${tag}.`}>
+  <section class="intro">
+    <p class="eyebrow">Writing</p>
+    <h1>{label}</h1>
+    <TagNav current={tag} />
+  </section>
+  <PostList posts={posts} groupByYear />
+</Base>

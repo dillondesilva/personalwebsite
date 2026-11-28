@@ -4,4 +4,5 @@ description: "An overview of early learnings from exploring how InstaDeep's Nucl
 date: 2026-06-02
 external: https://dillondesilva.substack.com/p/playing-with-genomics-foundation
 source: Substack
+tags: [technical]
 ---

@@ -1,0 +1,35 @@
+<script>
+  const els = [...document.querySelectorAll<HTMLElement>('[data-views]')];
+  const fmt = (n: number) => `${n.toLocaleString('en-AU')} ${n === 1 ? 'view' : 'views'}`;
+  const show = (counts: Record<string, number>) => {
+    for (const el of els) {
+      const n = counts[el.dataset.views!];
+      if (typeof n === 'number') {
+        el.textContent = fmt(n);
+        el.hidden = false;
+      }
+    }
+  };
+
+  const tracked = els.find((el) => 'viewsTrack' in el.dataset)?.dataset.views;
+  const others = [...new Set(els.map((el) => el.dataset.views!))].filter((s) => s !== tracked);
+
+  if (tracked) {
+    fetch('/api/views', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ slug: tracked }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && show({ [d.slug]: d.views }))
+      .catch(() => {});
+  }
+
+  if (others.length) {
+    const qs = new URLSearchParams(others.map((s) => ['slug', s]));
+    fetch(`/api/views?${qs}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => d && show(d))
+      .catch(() => {});
+  }
+</script>

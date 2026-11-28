@@ -1,12 +1,13 @@
 ---
 import Base from './Base.astro';
-import { formatDate, readingTime, type Post } from '../lib/posts';
+import ViewCount from '../components/ViewCount.astro';
+import { formatDate, readingTime, tagHref, type Post } from '../lib/posts';
 
 interface Props {
   post: Post;
 }
 const { post } = Astro.props;
-const { title, description, date, updated, draft } = post.data;
+const { title, description, date, updated, draft, tags } = post.data;
 ---
 
 <Base title={title} description={description} type="article" publishedTime={date}>
@@ -16,10 +17,16 @@ const { title, description, date, updated, draft } = post.data;
         <time datetime={date.toISOString()}>{formatDate(date, 'long')}</time>
         <span aria-hidden="true">·</span>
         <span>{readingTime(post.body)}</span>
+        <ViewCount slug={post.id} track />
         {draft && <span class="badge">Draft</span>}
       </p>
       <h1>{title}</h1>
       {description && <p class="lead">{description}</p>}
+      {tags.length > 0 && (
+        <p class="tags">
+          {tags.map((t) => <a href={tagHref(t)} class="tag">{t}</a>)}
+        </p>
+      )}
     </header>
     <div class="prose">
       <slot />

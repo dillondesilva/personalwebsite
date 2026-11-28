@@ -22,6 +22,7 @@ Add `src/content/blog/my-post.md` (or `.mdx`). It is served at `/blog/my-post/`.
 title: My post
 description: One sentence used for previews, RSS and social cards.
 date: 2026-12-01
+tags: [technical] # or [opinion], etc. Each tag gets a page at /blog/tags/<tag>/
 draft: true # visible in `npm run dev`, excluded from production, RSS and sitemap
 ---
 ```
@@ -58,4 +59,11 @@ Set `THEME` in `src/consts.ts`:
 
 - **RSS** at `/rss.xml`, **sitemap** at `/sitemap-index.xml`.
 - Every page sets a **canonical URL** and Open Graph tags. When cross-posting to Medium or Substack, point their canonical link back to the post here so search engines credit this site.
-- **Views:** Vercel Web Analytics is included (`@vercel/analytics`). Enable Analytics on the Vercel project and per-page views appear under each `/blog/<slug>/` path in the dashboard.
+- **Private analytics:** Vercel Web Analytics is included (`@vercel/analytics`). Enable Analytics on the Vercel project and per-page views appear under each `/blog/<slug>/` path in the dashboard.
+- **Public view counts:** posts hosted on this site show a view count, stored in Upstash Redis and served by `src/pages/api/views.ts` (the only server-rendered route). Each visitor is counted at most once per post per day, and known bots are ignored. Counts are keyed by the post's file name, so editing a post keeps its count; renaming the file starts a new one.
+
+### Setting up view counts on Vercel
+
+1. In the Vercel project, open **Storage**, create an **Upstash Redis** database and connect it to the project. This sets `KV_REST_API_URL` / `KV_REST_API_TOKEN` (or the `UPSTASH_REDIS_*` equivalents).
+2. Optionally add a `VIEWS_SALT` environment variable with any random string. It salts the hashed visitor IDs.
+3. Redeploy. Until the store is connected, counts stay hidden and the rest of the site works normally.

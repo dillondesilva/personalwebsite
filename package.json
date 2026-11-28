@@ -13,6 +13,8 @@
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/vercel": "^11.0.22",
+    "@upstash/redis": "^1.41.1",
     "@vercel/analytics": "^2.0.1",
     "astro": "^7.4.13"
   }

@@ -15,6 +15,8 @@ const blog = defineCollection({
     external: z.url().optional(),
     /** Where an external post lives, e.g. "Substack". Shown next to the link. */
     source: z.string().optional(),
+    /** Lowercase topic labels, e.g. ["technical"] or ["opinion"]. Each gets a page at /blog/tags/<tag>/. */
+    tags: z.array(z.string().toLowerCase()).default([]),
   }),
 });
 

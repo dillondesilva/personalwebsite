@@ -1,5 +1,6 @@
 ---
 import { postHref, formatDate, type Post } from '../lib/posts';
+import ViewCount from './ViewCount.astro';
 
 interface Props {
   posts: Post[];
@@ -33,7 +34,11 @@ const groups = groupByYear
               {p.data.description && <span class="post-desc">{p.data.description}</span>}
             </span>
             <span class="post-meta">
-              {p.data.external && <span class="source">{p.data.source ?? 'External'} ↗</span>}
+              {p.data.external ? (
+                <span class="source">{p.data.source ?? 'External'} ↗</span>
+              ) : (
+                <ViewCount slug={p.id} />
+              )}
               <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
             </span>
           </a>
