@@ -613,3 +613,52 @@ main > section {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------------------------------------------------------------------------
+   Maths (KaTeX) and diagrams (Mermaid)
+--------------------------------------------------------------------------- */
+
+.prose .katex {
+  font-size: 1.05em;
+}
+.prose .katex-display {
+  margin: 1.5em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+.prose .mermaid {
+  margin: 0 0 1.25em;
+  overflow-x: auto;
+  text-align: center;
+}
+.prose .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Italic paragraph directly after a figure reads as its caption. */
+.prose p:has(> img) + p:has(> em:only-child),
+.prose .mermaid + p:has(> em:only-child) {
+  margin-top: -0.5em;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.prose .mermaid svg * {
+  filter: none !important;
+}
+
+/* Respect column alignment from Markdown tables (|---:| etc.) */
+.prose th[align='right'],
+.prose td[align='right'] {
+  text-align: right;
+  padding: 8px 0 8px 12px;
+}
+.prose th[align='center'],
+.prose td[align='center'] {
+  text-align: center;
+}
+.prose td {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,5 +1,7 @@
 ---
 import Base from './Base.astro';
+import 'katex/dist/katex.min.css';
+import Mermaid from '../components/Mermaid.astro';
 import ViewCount from '../components/ViewCount.astro';
 import { formatDate, readingTime, tagHref, type Post } from '../lib/posts';
 
@@ -31,6 +33,7 @@ const { title, description, date, updated, draft, tags } = post.data;
     <div class="prose">
       <slot />
     </div>
+    <Mermaid />
     {updated && <p class="updated">Updated {formatDate(updated, 'long')}</p>}
     <nav class="post-footer">
       <a href="/blog/">← All writing</a>
