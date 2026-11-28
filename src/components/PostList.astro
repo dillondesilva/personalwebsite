@@ -32,6 +32,11 @@ const groups = groupByYear
                 {p.data.draft && <span class="badge">Draft</span>}
               </span>
               {p.data.description && <span class="post-desc">{p.data.description}</span>}
+              {p.data.tags.length > 0 && (
+                <span class="post-tags">
+                  {p.data.tags.map((t) => <span class="post-tag">{t}</span>)}
+                </span>
+              )}
             </span>
             <span class="post-meta">
               {p.data.external ? (

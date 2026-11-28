@@ -303,10 +303,28 @@ main > section {
   text-decoration: none;
 }
 
+.post-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .post-title {
   color: var(--heading);
   font-weight: 500;
   line-height: 1.4;
+}
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.post-tag {
+  text-transform: capitalize;
 }
 .post-list a:hover .post-title {
   text-decoration: underline;

@@ -622,3 +622,13 @@
   color: var(--cobalt);
   border-color: var(--cobalt);
 }
+
+[data-theme='editorial'] .post-tags {
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+[data-theme='editorial'] .post-tag {
+  text-transform: uppercase;
+}
