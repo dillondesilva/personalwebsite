@@ -5,7 +5,7 @@ date: 2026-11-28
 tags: [technical]
 ---
 
-**TLDR (human-written):** In the spirit of letting agents rip on performing ML experiments, I wanted to see if system one models (e.g. Jev) could be used to statically filter LLM training data and curate an informative subset. Pretty impressed by these initial results and outputs from what effectively came out of an evening of hacking around (compared to what likely would've taken a few weeks pre-AI). 
+**TLDR (human-written):** In the spirit of letting agents rip on performing ML experiments, I wanted to see if system one models (e.g. Jev) could be used to filter LLM training data and curate a smaller, informative subset that when trained on, offers similar performance to leveraging the full dataset. Pretty impressed by these initial results and outputs from what effectively came out of an evening of hacking around (compared to what likely would’ve taken a few weeks pre-AI).
 
 This report goes through the experiment and key results from it. Importantly, it does seem like using decision models is a plausible strategy for data pruning but requires further research to support claims around it.
 
