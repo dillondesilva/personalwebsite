@@ -17,6 +17,10 @@ const blog = defineCollection({
     source: z.string().optional(),
     /** Lowercase topic labels, e.g. ["technical"] or ["opinion"]. Each gets a page at /blog/tags/<tag>/. */
     tags: z.array(z.string().toLowerCase()).default([]),
+    /** Show a "Cite this article" BibTeX block at the end of the post. */
+    cite: z.boolean().default(false),
+    /** Optional BibTeX key; defaults to e.g. desilva2026system. */
+    citationKey: z.string().optional(),
   }),
 });
 

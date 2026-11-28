@@ -10,6 +10,8 @@ export const SITE_URL =
   process.env.SITE_URL ?? (vercelDomain ? `https://${vercelDomain}` : 'http://localhost:4321');
 
 export const SITE_TITLE = 'Dillon de Silva';
+/** Author name as it appears in citations: "Last, First". */
+export const AUTHOR_BIBTEX = 'de Silva, Dillon';
 export const SITE_DESCRIPTION =
   'Machine learning engineer in Sydney, Australia. Writing about ML, neural engineering and building things.';
 export const TAGLINE = 'Knowledge shared is knowledge multiplied.';

@@ -24,6 +24,7 @@ description: One sentence used for previews, RSS and social cards.
 date: 2026-12-01
 tags: [technical] # or [opinion], etc. Each tag gets a page at /blog/tags/<tag>/
 draft: true # visible in `npm run dev`, excluded from production, RSS and sitemap
+cite: true # optional: adds a "Cite this article" BibTeX block at the end
 ---
 ```
 

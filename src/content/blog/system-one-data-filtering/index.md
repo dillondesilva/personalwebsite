@@ -3,6 +3,7 @@ title: Can System One Models Be Used for Data Filtering?
 description: "An evening experiment using a fast System One decision model to prune the Alpaca dataset, and how models trained on the 50% and ~15% subsets compare with full Alpaca."
 date: 2026-11-28
 tags: [technical]
+cite: true
 ---
 
 **TLDR (human-written):** In the spirit of letting agents rip on performing ML experiments, I wanted to see if system one models (e.g. Jev) could be used to filter LLM training data and curate a smaller, informative subset that when trained on, offers similar performance to leveraging the full dataset. Pretty impressed by these initial results and outputs from what effectively came out of an evening of hacking around (compared to what likely would’ve taken a few weeks pre-AI).

@@ -1,0 +1,49 @@
+---
+import { AUTHOR_BIBTEX } from '../consts';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { title, date, citationKey } = post.data;
+
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const year = date.getUTCFullYear();
+const url = new URL(`/blog/${post.id}/`, Astro.site).href;
+const surname = AUTHOR_BIBTEX.split(',')[0].toLowerCase().replace(/[^a-z]/g, '');
+const key = citationKey ?? `${surname}${year}${post.id.split('-')[0]}`;
+const escape = (s: string) => s.replace(/([&%$#_{}])/g, '\\$1');
+
+const bibtex = `@misc{${key},
+  author       = {${AUTHOR_BIBTEX}},
+  title        = {{${escape(title)}}},
+  year         = {${year}},
+  month        = ${MONTHS[date.getUTCMonth()]},
+  howpublished = {\\url{${url}}},
+  url          = {${url}},
+  note         = {Blog post}
+}`;
+---
+
+<section class="citation prose" aria-labelledby="cite-heading">
+  <div class="citation-head">
+    <h2 id="cite-heading">Cite this article</h2>
+    <button type="button" class="copy-citation" data-copy={bibtex}>Copy</button>
+  </div>
+  <pre class="citation-bibtex"><code>{bibtex}</code></pre>
+</section>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.copy-citation')) {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        btn.textContent = 'Copied';
+      } catch {
+        btn.textContent = 'Copy failed';
+      }
+      setTimeout(() => (btn.textContent = 'Copy'), 2000);
+    });
+  }
+</script>

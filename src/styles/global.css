@@ -662,3 +662,41 @@ main > section {
 .prose td {
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------------------------------------------------------------------------
+   Cite this article
+--------------------------------------------------------------------------- */
+
+.citation {
+  margin-top: 2.5em;
+}
+.citation-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.citation-head h2 {
+  margin: 0 0 0.6em;
+}
+.copy-citation {
+  font: 500 0.8125rem/1.6 var(--font-body);
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 2px 12px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.copy-citation:hover {
+  color: var(--heading);
+  border-color: var(--heading);
+}
+.prose pre.citation-bibtex {
+  background: var(--fill);
+  border-color: transparent;
+  color: var(--heading);
+  font-size: 0.8rem;
+  white-space: pre;
+}
