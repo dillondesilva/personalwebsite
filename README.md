@@ -65,6 +65,6 @@ Set `THEME` in `src/consts.ts`:
 
 ### Setting up view counts on Vercel
 
-1. In the Vercel project, open **Storage**, create an **Upstash Redis** database and connect it to the project. This sets `KV_REST_API_URL` / `KV_REST_API_TOKEN` (or the `UPSTASH_REDIS_*` equivalents).
+1. In the Vercel project, open **Storage**, create an **Upstash Redis** database and connect it to the project. This sets `KV_REST_API_URL` / `KV_REST_API_TOKEN` (or the same names under a custom prefix, or the `UPSTASH_REDIS_*` equivalents); any of these are picked up. Redeploy after connecting.
 2. Optionally add a `VIEWS_SALT` environment variable with any random string. It salts the hashed visitor IDs.
 3. Redeploy. Until the store is connected, counts stay hidden and the rest of the site works normally.
