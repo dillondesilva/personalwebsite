@@ -499,6 +499,31 @@ h1.display {
   color: var(--bg);
   opacity: 0.85;
 }
+.subscribe-button--nav .subscribe-icon {
+  display: none;
+}
+/* Phones: envelope icon only, so the top bar has room to breathe. */
+@media (max-width: 560px) {
+  [data-theme='minimal'] .site-header nav .subscribe-button--nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+  }
+  [data-theme='minimal'] .subscribe-button--nav .subscribe-icon {
+    display: block;
+  }
+  [data-theme='minimal'] .subscribe-button--nav .subscribe-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
 .post-header .lead {
   margin: 16px 0 0;
   font-size: 1.1rem;
