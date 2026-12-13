@@ -11,6 +11,10 @@ const posts = (await getPosts()).slice(0, 5);
 
 <Base>
   <section class="intro">
+    <picture class="avatar">
+      <source srcset="/profile.webp" type="image/webp" />
+      <img src="/profile.jpg" alt="Dillon de Silva" width="480" height="480" fetchpriority="high" />
+    </picture>
     <p class="eyebrow">{THEME === 'editorial' ? 'Machine learning engineer' : 'Sydney, Australia'}</p>
     <h1>{TAGLINE}</h1>
     <div class="prose">
