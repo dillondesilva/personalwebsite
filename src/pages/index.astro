@@ -5,6 +5,7 @@ import Experience from '../components/Experience.astro';
 import { work, projects } from '../data/experience';
 import { getPosts } from '../lib/posts';
 import { TAGLINE, SOCIALS, THEME } from '../consts';
+import SubscribeButton from '../components/SubscribeButton.astro';
 
 const posts = (await getPosts()).slice(0, 5);
 ---
@@ -35,7 +36,10 @@ const posts = (await getPosts()).slice(0, 5);
   <section>
     <div class="section-head">
       <h2><span class="shape shape--circle" aria-hidden="true"></span>Writing</h2>
-      <a href="/blog/" class="more">All posts →</a>
+      <span class="section-actions">
+        <SubscribeButton class="subscribe-button--quiet" />
+        <a href="/blog/" class="more">All posts →</a>
+      </span>
     </div>
     <PostList posts={posts} />
   </section>

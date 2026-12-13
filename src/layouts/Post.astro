@@ -3,6 +3,7 @@ import Base from './Base.astro';
 import 'katex/dist/katex.min.css';
 import Mermaid from '../components/Mermaid.astro';
 import Citation from '../components/Citation.astro';
+import SubscribeButton from '../components/SubscribeButton.astro';
 import ViewCount from '../components/ViewCount.astro';
 import { formatDate, readingTime, tagHref, type Post } from '../lib/posts';
 
@@ -39,7 +40,10 @@ const { title, description, date, updated, draft, tags } = post.data;
     {updated && <p class="updated">Updated {formatDate(updated, 'long')}</p>}
     <nav class="post-footer">
       <a href="/blog/">← All writing</a>
-      <a href="/rss.xml">Subscribe via RSS</a>
+      <span class="post-footer-subscribe">
+        <a href="/rss.xml">RSS</a>
+        <SubscribeButton label="Subscribe by email" />
+      </span>
     </nav>
   </article>
 </Base>

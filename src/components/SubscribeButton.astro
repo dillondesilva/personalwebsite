@@ -1,0 +1,12 @@
+---
+import { NEWSLETTER_URL } from '../consts';
+
+interface Props {
+  label?: string;
+  class?: string;
+}
+const { label = 'Subscribe', class: className = '' } = Astro.props;
+---
+
+<!-- Opens the subscribe dialog; without JavaScript it links to the Buttondown page instead. -->
+<a href={NEWSLETTER_URL} class:list={['subscribe-button', className]} data-subscribe>{label}</a>

@@ -632,3 +632,37 @@
 [data-theme='editorial'] .post-tag {
   text-transform: uppercase;
 }
+
+/* Email subscribe */
+[data-theme='editorial'] .subscribe-button,
+[data-theme='editorial'] .subscribe-form button,
+[data-theme='editorial'] .subscribe-secondary,
+[data-theme='editorial'] .subscribe-form input,
+[data-theme='editorial'] .subscribe-dialog {
+  border-radius: 0;
+}
+[data-theme='editorial'] .subscribe-button:not(.subscribe-button--quiet) {
+  border-bottom: 1px solid var(--heading);
+  padding: 0.5rem 1.1rem;
+}
+[data-theme='editorial'] .subscribe-button:hover,
+[data-theme='editorial'] .subscribe-form button:hover {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: var(--bg);
+  opacity: 1;
+}
+[data-theme='editorial'] .subscribe-button--quiet {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-theme='editorial'] .subscribe-button--quiet:hover {
+  background: none;
+  color: var(--cobalt);
+}
+[data-theme='editorial'] .subscribe-dialog h2 {
+  font: 500 1.5rem/1.2 var(--font-heading);
+  letter-spacing: -0.02em;
+}

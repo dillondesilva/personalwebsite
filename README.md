@@ -58,6 +58,7 @@ Set `THEME` in `src/consts.ts`:
 
 ## Distribution and analytics
 
+- **Email:** Subscribe buttons open a dialog that signs people up to the Buttondown newsletter set in `src/consts.ts` (`NEWSLETTER_USERNAME`). Buttondown handles confirmation and unsubscribes, and its RSS-to-email automation emails new posts from `/rss.xml`.
 - **RSS** at `/rss.xml`, **sitemap** at `/sitemap-index.xml`.
 - Every page sets a **canonical URL** and Open Graph tags. When cross-posting to Medium or Substack, point their canonical link back to the post here so search engines credit this site.
 - **Private analytics:** Vercel Web Analytics is included (`@vercel/analytics`). Enable Analytics on the Vercel project and per-page views appear under each `/blog/<slug>/` path in the dashboard.

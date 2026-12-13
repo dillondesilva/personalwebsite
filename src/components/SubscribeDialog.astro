@@ -1,0 +1,70 @@
+---
+import { NEWSLETTER_SUBSCRIBE_ENDPOINT } from '../consts';
+---
+
+<dialog class="subscribe-dialog" aria-labelledby="subscribe-title">
+  <button type="button" class="subscribe-close" aria-label="Close" data-close>×</button>
+
+  <div class="subscribe-step" data-step="form">
+    <h2 id="subscribe-title">Get new posts by email</h2>
+    <p class="muted">One email when I publish something new. No spam, unsubscribe any time.</p>
+    <!-- Posts to Buttondown in a new tab, so any confirmation or spam check it shows can complete. -->
+    <form action={NEWSLETTER_SUBSCRIBE_ENDPOINT} method="post" target="_blank" class="subscribe-form">
+      <label for="subscribe-email" class="visually-hidden">Email address</label>
+      <input
+        type="email"
+        name="email"
+        id="subscribe-email"
+        placeholder="you@example.com"
+        autocomplete="email"
+        required
+      />
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="subscribe-note">Prefer a feed reader? Follow via <a href="/rss.xml">RSS</a>.</p>
+  </div>
+
+  <div class="subscribe-step" data-step="done" hidden>
+    <h2>Check your inbox</h2>
+    <p class="muted">
+      I've sent a confirmation link to <strong data-email></strong>. Click it to finish subscribing. If it doesn't
+      arrive in a few minutes, check your spam folder.
+    </p>
+    <button type="button" class="subscribe-secondary" data-close>Done</button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.subscribe-dialog');
+  if (dialog) {
+    const form = dialog.querySelector('form')!;
+    const email = dialog.querySelector<HTMLInputElement>('input[type="email"]')!;
+    const steps = dialog.querySelectorAll<HTMLElement>('[data-step]');
+    const show = (step: string) => steps.forEach((el) => (el.hidden = el.dataset.step !== step));
+
+    document.addEventListener('click', (e) => {
+      const trigger = (e.target as Element).closest('[data-subscribe]');
+      if (!trigger) return;
+      e.preventDefault();
+      show('form');
+      dialog.showModal();
+      email.focus();
+    });
+
+    dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()));
+    // Close when clicking the backdrop.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    form.addEventListener('submit', () => {
+      // Let the browser submit to Buttondown (new tab), then show the next step here.
+      const address = email.value;
+      setTimeout(() => {
+        dialog.querySelector('[data-email]')!.textContent = address;
+        show('done');
+        form.reset();
+      }, 0);
+    });
+  }
+</script>

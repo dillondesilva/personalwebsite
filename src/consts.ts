@@ -28,3 +28,8 @@ export const SOCIALS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dillon-de-silva-3646a7194/' },
   { label: 'X', href: 'https://x.com/dillondesilvaaa' },
 ];
+
+/** Buttondown newsletter. New posts reach subscribers via Buttondown's RSS-to-email automation. */
+export const NEWSLETTER_USERNAME = 'dillondesilva';
+export const NEWSLETTER_URL = `https://buttondown.com/${NEWSLETTER_USERNAME}`;
+export const NEWSLETTER_SUBSCRIBE_ENDPOINT = `https://buttondown.com/api/emails/embed-subscribe/${NEWSLETTER_USERNAME}`;
