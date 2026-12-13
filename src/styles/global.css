@@ -244,9 +244,9 @@ main > section {
 
 .avatar {
   display: block;
-  width: 112px;
-  height: 112px;
-  margin: 0 0 24px;
+  width: 144px;
+  height: 144px;
+  margin: 0 0 28px;
 }
 .avatar img {
   display: block;
@@ -258,8 +258,8 @@ main > section {
 }
 @media (max-width: 480px) {
   .avatar {
-    width: 88px;
-    height: 88px;
+    width: 112px;
+    height: 112px;
     margin-bottom: 20px;
   }
 }
