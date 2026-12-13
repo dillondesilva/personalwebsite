@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ViewCounts from '../components/ViewCounts.astro';
 import SubscribeDialog from '../components/SubscribeDialog.astro';
-import { SITE_TITLE, SITE_DESCRIPTION, THEME } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, THEME, NEWSLETTER_ENABLED } from '../consts';
 import '@fontsource/grenze-gotisch/500.css';
 import '@fontsource/grenze-gotisch/600.css';
 import '../styles/global.css';
@@ -62,7 +62,7 @@ const image = new URL('/DDS.jpg', Astro.site);
       </main>
       <Footer />
     </div>
-    <SubscribeDialog />
+    {NEWSLETTER_ENABLED && <SubscribeDialog />}
     <Analytics />
     <ViewCounts />
   </body>
