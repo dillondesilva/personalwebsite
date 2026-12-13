@@ -26,4 +26,5 @@ export const THEME: 'minimal' | 'editorial' = 'minimal';
 export const SOCIALS = [
   { label: 'GitHub', href: 'https://github.com/dillondesilva' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dillon-de-silva-3646a7194/' },
+  { label: 'X', href: 'https://x.com/dillondesilvaaa' },
 ];
