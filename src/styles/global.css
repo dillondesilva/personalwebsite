@@ -456,32 +456,48 @@ main > section {
   font-size: var(--post-h1-size);
 }
 
-/* Blackletter display face for the tagline, article titles and post-list titles. */
-.intro h1,
+/* Blackletter display face: the home tagline and writing page headline (.display),
+   and the title at the top of each article. Post lists use the body font. */
+h1.display,
 .post-header h1 {
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.1;
 }
-.intro h1 {
+h1.display {
   font-size: 2.2rem;
 }
 .post-header h1 {
   font-size: 2.7rem;
 }
-.post-title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.25em;
-}
 @media (max-width: 480px) {
-  .intro h1 {
+  h1.display {
     font-size: 1.9rem;
   }
   .post-header h1 {
     font-size: 2.2rem;
   }
+}
+
+/* Subscribe button in the top bar */
+.site-header nav {
+  align-items: center;
+}
+.site-header nav .subscribe-button--nav {
+  padding: 2px 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--bg);
+  background: var(--heading);
+  border: 1px solid var(--heading);
+  border-radius: 999px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.site-header nav .subscribe-button--nav:hover {
+  color: var(--bg);
+  opacity: 0.85;
 }
 .post-header .lead {
   margin: 16px 0 0;
