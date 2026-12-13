@@ -16,6 +16,7 @@
   --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-heading: var(--font-body);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: 'Grenze Gotisch', Georgia, serif;
 
   --body-size: 16px;
   --h1-size: 1.5rem;
@@ -453,6 +454,34 @@ main > section {
 }
 .post-header h1 {
   font-size: var(--post-h1-size);
+}
+
+/* Blackletter display face for the tagline, article titles and post-list titles. */
+.intro h1,
+.post-header h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+.intro h1 {
+  font-size: 2.2rem;
+}
+.post-header h1 {
+  font-size: 2.7rem;
+}
+.post-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.25em;
+}
+@media (max-width: 480px) {
+  .intro h1 {
+    font-size: 1.9rem;
+  }
+  .post-header h1 {
+    font-size: 2.2rem;
+  }
 }
 .post-header .lead {
   margin: 16px 0 0;
