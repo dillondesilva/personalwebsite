@@ -18,12 +18,12 @@ const blog = defineCollection({
     /** Lowercase topic labels, e.g. ["technical"] or ["opinion"]. Each gets a page at /blog/tags/<tag>/. */
     tags: z.array(z.string().toLowerCase()).default([]),
     /**
-     * 2-3 sentence summary used in the new-post email (via /newsletter.xml).
+     * 2-3 sentence summary used in the new-post email (`npm run email`).
      * Falls back to `description`.
      */
     summary: z.string().optional(),
     /**
-     * Live at its URL and in /newsletter.xml, but left out of post lists, tag pages,
+     * Live at its URL, but left out of post lists, tag pages,
      * /rss.xml and the sitemap, and marked noindex. Handy for test posts.
      */
     unlisted: z.boolean().default(false),

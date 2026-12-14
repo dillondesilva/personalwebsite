@@ -5,6 +5,9 @@
  * On Vercel this is the project's production domain (custom domain if one is set).
  * Set SITE_URL in the environment to override it.
  */
+/** Your live site's address, e.g. 'https://example.com'. Used by `npm run email` for links. */
+export const PRODUCTION_URL = '';
+
 const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const SITE_URL =
   process.env.SITE_URL ?? (vercelDomain ? `https://${vercelDomain}` : 'http://localhost:4321');
