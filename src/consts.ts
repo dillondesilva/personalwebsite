@@ -6,7 +6,7 @@
  * Set SITE_URL in the environment to override it.
  */
 /** Your live site's address, e.g. 'https://example.com'. Used by `npm run email` for links. */
-export const PRODUCTION_URL = '';
+export const PRODUCTION_URL = 'https://dillondesilva.com';
 
 const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 export const SITE_URL =
