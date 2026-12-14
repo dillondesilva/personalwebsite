@@ -2,15 +2,18 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blog'>;
 
-/** All posts, newest first. Drafts are included only in dev. */
-export async function getPosts(): Promise<Post[]> {
-  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+/** Listed posts, newest first. Drafts are included only in dev; unlisted posts only on request. */
+export async function getPosts({ includeUnlisted = false } = {}): Promise<Post[]> {
+  const posts = await getCollection(
+    'blog',
+    ({ data }) => (import.meta.env.DEV || !data.draft) && (includeUnlisted || !data.unlisted),
+  );
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-/** Posts hosted on this site (not external links). */
+/** Posts hosted on this site (not external links), including unlisted ones. */
 export async function getLocalPosts(): Promise<Post[]> {
-  return (await getPosts()).filter((p) => !p.data.external);
+  return (await getPosts({ includeUnlisted: true })).filter((p) => !p.data.external);
 }
 
 export const postHref = (p: Post) => p.data.external ?? `/blog/${p.id}/`;

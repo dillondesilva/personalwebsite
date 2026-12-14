@@ -17,6 +17,16 @@ const blog = defineCollection({
     source: z.string().optional(),
     /** Lowercase topic labels, e.g. ["technical"] or ["opinion"]. Each gets a page at /blog/tags/<tag>/. */
     tags: z.array(z.string().toLowerCase()).default([]),
+    /**
+     * 2-3 sentence summary used in the new-post email (via /newsletter.xml).
+     * Falls back to `description`.
+     */
+    summary: z.string().optional(),
+    /**
+     * Live at its URL and in /newsletter.xml, but left out of post lists, tag pages,
+     * /rss.xml and the sitemap, and marked noindex. Handy for test posts.
+     */
+    unlisted: z.boolean().default(false),
     /** Show a "Cite this article" BibTeX block at the end of the post. */
     cite: z.boolean().default(false),
     /** Optional BibTeX key; defaults to e.g. desilva2026system. */

@@ -15,8 +15,10 @@ interface Props {
   description?: string;
   type?: 'website' | 'article';
   publishedTime?: Date;
+  /** Keep this page out of search engines. */
+  noindex?: boolean;
 }
-const { title, description = SITE_DESCRIPTION, type = 'website', publishedTime } = Astro.props;
+const { title, description = SITE_DESCRIPTION, type = 'website', publishedTime, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/DDS.jpg', Astro.site);
@@ -30,6 +32,7 @@ const image = new URL('/DDS.jpg', Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/DDS.jpg" />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />

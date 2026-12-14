@@ -14,7 +14,7 @@ const { post } = Astro.props;
 const { title, description, date, updated, draft, tags } = post.data;
 ---
 
-<Base title={title} description={description} type="article" publishedTime={date}>
+<Base title={title} description={description} type="article" publishedTime={date} noindex={post.data.unlisted}>
   <article class="post">
     <header class="post-header">
       <p class="eyebrow">

@@ -58,7 +58,9 @@ Set `THEME` in `src/consts.ts`:
 
 ## Distribution and analytics
 
-- **Email:** Subscribe buttons open a dialog that signs people up to the Buttondown newsletter set in `src/consts.ts` (`NEWSLETTER_USERNAME`). Buttondown handles confirmation and unsubscribes, and its RSS-to-email automation emails new posts from `/rss.xml`. Subscriptions are hidden on the live site while `NEWSLETTER_ENABLED` is off (they still show in `npm run dev`); set it to `true` to launch.
+- **Email:** Subscribe buttons open a dialog that signs people up to the Buttondown newsletter set in `src/consts.ts` (`NEWSLETTER_USERNAME`; hide them with `NEWSLETTER_ENABLED = false`). Point Buttondown's RSS-to-email automation at `/newsletter.xml`, not `/rss.xml`: it lists only posts hosted on this site, and each item is the post's `summary` (or `description`) plus a "Read the full article" link. Items are keyed by URL, so editing a post never re-sends; renaming its file or folder would.
+- **Summary:** add `summary: "..."` (2-3 sentences) to a post's frontmatter for the email.
+- **Unlisted posts:** `unlisted: true` publishes a post at its URL and in `/newsletter.xml` only (no lists, RSS, sitemap; noindex). Useful for testing the email.
 - **RSS** at `/rss.xml`, **sitemap** at `/sitemap-index.xml`.
 - Every page sets a **canonical URL** and Open Graph tags. When cross-posting to Medium or Substack, point their canonical link back to the post here so search engines credit this site.
 - **Private analytics:** Vercel Web Analytics is included (`@vercel/analytics`). Enable Analytics on the Vercel project and per-page views appear under each `/blog/<slug>/` path in the dashboard.

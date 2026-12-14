@@ -30,11 +30,8 @@ export const SOCIALS = [
 ];
 
 /** Buttondown newsletter. New posts reach subscribers via Buttondown's RSS-to-email automation. */
-/**
- * Email subscriptions are hidden on the live site until they're ready.
- * They still show in `npm run dev` so you can work on them; set to `true` to launch.
- */
-export const NEWSLETTER_ENABLED = false || import.meta.env.DEV;
+/** Show subscribe buttons and the sign-up dialog. Set to `false` to hide them. */
+export const NEWSLETTER_ENABLED = true;
 export const NEWSLETTER_USERNAME = 'dillondesilva';
 export const NEWSLETTER_URL = `https://buttondown.com/${NEWSLETTER_USERNAME}`;
 export const NEWSLETTER_SUBSCRIBE_ENDPOINT = `https://buttondown.com/api/emails/embed-subscribe/${NEWSLETTER_USERNAME}`;

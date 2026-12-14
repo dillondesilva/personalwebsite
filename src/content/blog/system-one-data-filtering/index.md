@@ -1,6 +1,7 @@
 ---
 title: Can System One Models Be Used for Data Filtering?
 description: "An evening experiment using a fast System One decision model to prune the Alpaca dataset, and how models trained on the 50% and ~15% subsets compare with full Alpaca."
+summary: "I tested whether a fast System One decision model could filter the Alpaca dataset down to a smaller, more informative subset. Models trained on the filtered 50% and ~15% subsets were compared with one trained on all of Alpaca. The early results suggest decision models are a plausible tool for data pruning, though the claim needs more research."
 date: 2026-11-28
 tags: [technical]
 cite: true
